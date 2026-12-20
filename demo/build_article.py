@@ -31,24 +31,6 @@ MODELS = {
     "molmo2-O-7B": "Molmo2-O-7B",
 }
 
-# Paper Table 2. Each row gives the IID average, five held-out scores and their mean.
-HELD = [
-    "Positional Count",
-    "Tiles Recoloring",
-    "Wallpaper Groups",
-    "Sequence Multi-Column Arithmetic",
-    "Tiles Composition",
-]
-INTERNAL = {
-    "Qwen3-VL-4B": [[30.6, 31, 10, 38, 23, 22, 24.8], [44.0, 37, 10, 50, 32, 39, 33.6]],
-    "Qwen3-VL-8B": [[32.3, 23, 15, 39, 26, 29, 26.4], [44.6, 33, 12, 45, 25, 37, 30.4]],
-    "Qwen2.5-VL-7B": [
-        [25.5, 14, 8, 28, 27, 31, 21.6],
-        [42.6, 30, 10, 33, 29, 32, 26.8],
-    ],
-    "Qwen2.5-VL-3B": [[20.6, 15, 9, 23, 25, 21, 18.6], [32.0, 29, 3, 27, 34, 20, 22.6]],
-}
-
 
 def rows(path):
     with path.open(encoding="utf-8") as source:
@@ -83,11 +65,24 @@ def build():
     for t in tasks:
         assert len(t["scores"]) == len(MODELS)
         assert sum(e["task"] == t["task"] for e in examples) == 8
+    # Table 2 columns are the familiar mean, five held-out tasks and their mean.
+    with (TABLES / "table2/table2_scores.tsv").open(encoding="utf-8") as source:
+        reader = csv.reader(source, delimiter="\t")
+        held = next(reader)[2:-1]
+        scores = {
+            name: [int(v) if v.isdigit() else float(v) for v in values]
+            for name, *values in reader
+        }
+    internal = {
+        name: [base, scores[name + "-RL"]]
+        for name, base in scores.items()
+        if not name.endswith("-RL")
+    }
     external = {
         name: list(map(float, scores))
         for name, *scores in rows(TABLES / "table3/table3_scores.tsv")
     }
-    return dict(tasks=tasks, held=HELD, internal=INTERNAL, external=external)
+    return dict(tasks=tasks, held=held, internal=internal, external=external)
 
 
 if __name__ == "__main__":

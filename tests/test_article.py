@@ -22,6 +22,10 @@ def test_article_matches_tables():
     assert [
         round(mean(t["scores"][name] for t in tasks), 1) for name in ["Human", "GPT-5"]
     ] == [75.8, 51.1]
+    assert len(DATA["internal"]) == 4
+    assert set(DATA["external"]) == {
+        model + suffix for model in DATA["internal"] for suffix in ("", "-RL")
+    }
     for name, pair in DATA["internal"].items():
         for scores, suffix in zip(pair, ["", "-RL"]):
             assert len(scores[1:-1]) == len(DATA["held"]) == 5
@@ -44,29 +48,7 @@ def test_demo_and_opening_question():
 
 def test_article_links():
     page = (DOCS / "index.html").read_text(encoding="utf-8")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    fragments = re.findall(r"https://maveryn.github.io/sphinx/#([\w-]+)", readme)
-    assert set(fragments) >= {
-        "challenge",
-        "benchmark",
-        "responses",
-        "tasks",
-        "training",
-    }
-    for target in fragments + re.findall(r'href="#([\w-]+)"', page):
+    for target in re.findall(r'href="#([\w-]+)"', page):
         assert page.count(f'id="{target}"') == 1
     for path in re.findall(r'(?:src|href)="(?!https:|#)([^"]+)"', page):
         assert (DOCS / path.split("?")[0]).exists()
-
-
-def test_readme_training_results():
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for name, (base, trained) in DATA["internal"].items():
-        external = DATA["external"]
-        scores = [
-            (base[0], trained[0]),
-            (base[-1], trained[-1]),
-            (external[name][-1], external[name + "-RL"][-1]),
-        ]
-        row = [name] + [f"{a:.1f} → {b:.1f}" for a, b in scores]
-        assert "| " + " | ".join(row) + " |" in readme

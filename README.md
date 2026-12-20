@@ -20,6 +20,8 @@ learning with verifiable rewards on **32,000 generated examples**, all four
 models improved their mean accuracy by **4.0–8.8 percentage points** on five
 held-out tasks and **0.6–2.8 points** across eight external benchmarks.
 
+[![Six SPHINX puzzles showing spatial counting, rotation, path length, symmetry, chart comparison and shortest paths](docs/assets/figures/task-gallery.png)](https://maveryn.github.io/sphinx/#tasks)
+
 [Try a puzzle](https://maveryn.github.io/sphinx/#challenge) ·
 [Compare human and model accuracy](https://maveryn.github.io/sphinx/#benchmark) ·
 [Inspect model answers](https://maveryn.github.io/sphinx/#responses)
@@ -65,9 +67,9 @@ The default policy limits retries for expensive tasks.
 
 ## RLVR performance
 
-We applied reinforcement learning with verifiable rewards (RLVR) to four
-models on 20 task types. Each cell shows mean accuracy (%) **before → after**
-training. The five held-out task types were absent from training.
+We trained each model on 1,600 examples from each of 20 task types and
+withheld the remaining five types. Each cell shows mean accuracy (%)
+**before → after** reinforcement learning with verifiable rewards (RLVR).
 
 | Model | 20 familiar tasks | 5 held-out tasks | 8 external benchmarks |
 | --- | ---: | ---: | ---: |
@@ -87,8 +89,11 @@ The [dataset](https://huggingface.co/datasets/maveryn/sphinx) includes 32,000 tr
 | --- | --- |
 | Inspect the generators | [Source](src/sphinx/) · [Task gallery](https://maveryn.github.io/sphinx/#tasks) |
 | Run the demo locally | [200-example subset](demo/) · [Static demo](docs/demo/) |
-| Reproduce benchmark comparisons | [Human and model scores](benchmark/table1/) · [Transfer scores](benchmark/table3/) |
+| Check the paper’s results | [Table 1 · Human and model scores](benchmark/table1/) · [Table 2 · SPHINX transfer](benchmark/table2/table2_scores.tsv) · [Table 3 · External transfer](benchmark/table3/table3_scores.tsv) |
 | Evaluate a trained model | [Qwen3-VL 4B](https://huggingface.co/maveryn/sphinx-qwen3-4b) · [Qwen3-VL 8B](https://huggingface.co/maveryn/sphinx-qwen3-8b) |
+
+The Table 2 file transcribes the accuracies from [the paper](docs/assets/pdfs/main.pdf#page=7).
+The `-RL` rows in Tables 2 and 3 identify the trained checkpoints.
 
 To preview the interactive article and demo locally, run
 `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open
