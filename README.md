@@ -106,7 +106,7 @@ tables, regenerate the article data with `python demo/build_article.py`.
 
 ## Citation
 
-If you use SPHINX in your research, please cite the paper.
+If you use SPHINX in your research, please cite the [paper](https://openaccess.thecvf.com/content/CVPR2026F/html/Alam_SPHINX_A_Synthetic_Environment_for_Visual_Perception_and_Reasoning_CVPRF_2026_paper.html). [Copy citation](https://maveryn.github.io/sphinx/#BibTeX)
 
 ```bibtex
 @inproceedings{alam2026sphinx,
@@ -117,5 +117,3 @@ If you use SPHINX in your research, please cite the paper.
   year = {2026}
 }
 ```
-
-[CVPR 2026 Findings paper and BibTeX](https://openaccess.thecvf.com/content/CVPR2026F/html/Alam_SPHINX_A_Synthetic_Environment_for_Visual_Perception_and_Reasoning_CVPRF_2026_paper.html) · [Copy citation](https://maveryn.github.io/sphinx/#BibTeX)
