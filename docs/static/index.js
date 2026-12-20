@@ -371,6 +371,7 @@ async function read(path) {
 }
 async function start() {
   const hash = location.hash;
+  if (hash === "#BibTeX") el("BibTeX").open = true;
   const [study, { examples }] = await Promise.all([
     read("study"),
     read("demo/examples"),

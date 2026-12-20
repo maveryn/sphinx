@@ -2,7 +2,6 @@
 
 <p align="center">
   <strong>A Synthetic Environment for Visual Perception and Reasoning</strong><br>
-  Md Tanvirul Alam · Saksham Aggarwal · Justin Yang Chae · Nidhi Rastogi<br>
   CVPR 2026 Findings
 </p>
 
@@ -17,7 +16,9 @@
 SPHINX generates visual puzzles with verifiable answers. Use it to test a
 vision–language model, create training data, or reproduce our comparisons
 across **25 tasks**. The release includes **32,000 training examples** and
-**2,500 evaluation examples**.
+**2,500 evaluation examples**. Across the 25 tasks, human participants
+averaged **75.8%** accuracy and GPT-5 averaged **51.1%**. On counting the edges
+of a colored path, the gap was particularly large (86.4% vs. 14.0%).
 
 [Try a puzzle](https://maveryn.github.io/sphinx/#challenge) ·
 [Compare human and model accuracy](https://maveryn.github.io/sphinx/#benchmark) ·
@@ -62,6 +63,22 @@ The default policy limits retries for expensive tasks.
 
 </details>
 
+## RLVR performance
+
+We applied reinforcement learning with verifiable rewards (RLVR) to four
+models on 20 task types. Each cell shows mean accuracy (%) **before → after**
+training. The five held-out task types were absent from training.
+
+| Model | 20 familiar tasks | 5 held-out tasks | 8 external benchmarks |
+| --- | ---: | ---: | ---: |
+| Qwen2.5-VL-3B | 20.6 → 32.0 | 18.6 → 22.6 | 51.3 → 51.9 |
+| Qwen2.5-VL-7B | 25.5 → 42.6 | 21.6 → 26.8 | 56.4 → 57.5 |
+| Qwen3-VL-4B | 30.6 → 44.0 | 24.8 → 33.6 | 64.1 → 66.9 |
+| Qwen3-VL-8B | 32.3 → 44.6 | 26.4 → 30.4 | 66.4 → 68.8 |
+
+Qwen3-VL-4B gained 8.8 percentage points on held-out tasks and 2.8 points
+on external benchmarks. [Explore individual results](https://maveryn.github.io/sphinx/#training).
+
 ## Use the release
 
 | Goal | Resources |
@@ -69,7 +86,7 @@ The default policy limits retries for expensive tasks.
 | Inspect the generators | [Source](src/sphinx/) · [Task gallery](https://maveryn.github.io/sphinx/#tasks) |
 | Run the demo locally | [200-example subset](demo/) · [Static demo](docs/demo/) |
 | Reproduce benchmark comparisons | [Human and model scores](benchmark/table1/) · [Transfer scores](benchmark/table3/) |
-| Evaluate a trained model | [Qwen3-VL 4B](https://huggingface.co/maveryn/sphinx-qwen3-4b) · [Qwen3-VL 8B](https://huggingface.co/maveryn/sphinx-qwen3-8b) · [Training results](https://maveryn.github.io/sphinx/#training) |
+| Evaluate a trained model | [Qwen3-VL 4B](https://huggingface.co/maveryn/sphinx-qwen3-4b) · [Qwen3-VL 8B](https://huggingface.co/maveryn/sphinx-qwen3-8b) |
 
 To preview the interactive article and demo locally, run
 `python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open
@@ -78,14 +95,4 @@ tables, regenerate the article data with `python demo/build_article.py`.
 
 ## Citation
 
-If you use SPHINX, please cite:
-
-```bibtex
-@inproceedings{alam2026sphinx,
-  title={SPHINX: A Synthetic Environment for Visual Perception and Reasoning},
-  author={Alam, Md Tanvirul and Aggarwal, Saksham and Chae, Justin Yang and Rastogi, Nidhi},
-  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings},
-  pages={9489--9499},
-  year={2026}
-}
-```
+[CVPR 2026 Findings paper and BibTeX](https://openaccess.thecvf.com/content/CVPR2026F/html/Alam_SPHINX_A_Synthetic_Environment_for_Visual_Perception_and_Reasoning_CVPRF_2026_paper.html) · [Copy citation](https://maveryn.github.io/sphinx/#BibTeX)

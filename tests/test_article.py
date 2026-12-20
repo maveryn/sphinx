@@ -57,3 +57,16 @@ def test_article_links():
         assert page.count(f'id="{target}"') == 1
     for path in re.findall(r'(?:src|href)="(?!https:|#)([^"]+)"', page):
         assert (DOCS / path.split("?")[0]).exists()
+
+
+def test_readme_training_results():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for name, (base, trained) in DATA["internal"].items():
+        external = DATA["external"]
+        scores = [
+            (base[0], trained[0]),
+            (base[-1], trained[-1]),
+            (external[name][-1], external[name + "-RL"][-1]),
+        ]
+        row = [name] + [f"{a:.1f} → {b:.1f}" for a, b in scores]
+        assert "| " + " | ".join(row) + " |" in readme
