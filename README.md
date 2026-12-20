@@ -13,11 +13,12 @@
   <a href="https://huggingface.co/collections/maveryn/sphinx-models"><img alt="Models" src="docs/assets/badges/models.svg"></a>
 </p>
 
-SPHINX generates visual puzzles with verifiable answers for training and
-evaluating vision–language models. Across **25 tasks**, human participants
-averaged **75.8%** accuracy, compared with **51.1%** for GPT-5. After
-post-training on **32,000 SPHINX examples**, all four models improved their
-mean accuracy on five held-out tasks by **4.0–8.8 percentage points**.
+SPHINX is a synthetic environment for evaluating and improving visual perception
+and reasoning in vision–language models. Across **25 tasks**, human participants
+averaged **75.8%** accuracy, compared with **51.1%** for GPT-5. After reinforcement
+learning with verifiable rewards on **32,000 generated examples**, all four
+models improved their mean accuracy by **4.0–8.8 percentage points** on five
+held-out tasks and **0.6–2.8 points** across eight external benchmarks.
 
 [Try a puzzle](https://maveryn.github.io/sphinx/#challenge) ·
 [Compare human and model accuracy](https://maveryn.github.io/sphinx/#benchmark) ·
