@@ -6,11 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://maveryn.github.io/sphinx/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-14324a?style=for-the-badge"></a>
-  <a href="https://arxiv.org/abs/2511.20814"><img alt="Paper" src="https://img.shields.io/badge/arXiv-2511.20814-b31b1b?style=for-the-badge"></a>
-  <a href="https://huggingface.co/datasets/maveryn/sphinx"><img alt="Dataset" src="https://img.shields.io/badge/HuggingFace-Dataset-f59e0b?style=for-the-badge"></a>
-  <a href="https://huggingface.co/collections/maveryn/sphinx-models"><img alt="Models" src="https://img.shields.io/badge/HuggingFace-Models-f59e0b?style=for-the-badge"></a>
-  <a href="https://maveryn.github.io/sphinx/demo/"><img alt="Demo" src="https://img.shields.io/badge/Interactive-Demo-2563eb?style=for-the-badge"></a>
+  <a href="https://maveryn.github.io/sphinx/"><img alt="Project Page" src="docs/assets/badges/project.svg"></a>
+  <a href="https://arxiv.org/abs/2511.20814"><img alt="Paper" src="docs/assets/badges/paper.svg"></a>
+  <a href="https://maveryn.github.io/sphinx/demo/"><img alt="Live Demo" src="docs/assets/badges/demo.svg"></a>
+  <a href="https://huggingface.co/datasets/maveryn/sphinx"><img alt="Dataset" src="docs/assets/badges/dataset.svg"></a>
+  <a href="https://huggingface.co/collections/maveryn/sphinx-models"><img alt="Models" src="docs/assets/badges/models.svg"></a>
 </p>
 
 SPHINX generates visual puzzles with verifiable answers. Use it to test a
