@@ -100,6 +100,22 @@ To preview the interactive article and demo locally, run
 [localhost:8000](http://localhost:8000/). After updating the benchmark
 tables, regenerate the article data with `python demo/build_article.py`.
 
+## Star History
+
+[![SPHINX Star History](https://api.star-history.com/svg?repos=maveryn/sphinx&type=date&legend=top-left)](https://www.star-history.com/#maveryn/sphinx&type=date&legend=top-left)
+
 ## Citation
+
+If you use SPHINX in your research, please cite the paper.
+
+```bibtex
+@inproceedings{alam2026sphinx,
+  title = {SPHINX: A Synthetic Environment for Visual Perception and Reasoning},
+  author = {Alam, Md Tanvirul and Aggarwal, Saksham and Chae, Justin Yang and Rastogi, Nidhi},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings},
+  pages = {9489--9499},
+  year = {2026}
+}
+```
 
 [CVPR 2026 Findings paper and BibTeX](https://openaccess.thecvf.com/content/CVPR2026F/html/Alam_SPHINX_A_Synthetic_Environment_for_Visual_Perception_and_Reasoning_CVPRF_2026_paper.html) · [Copy citation](https://maveryn.github.io/sphinx/#BibTeX)
