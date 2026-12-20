@@ -1,322 +1,409 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sphinx: A Synthetic Environment for Visual Perception and Reasoning | Project Page</title>
-  <meta name="description" content="We present Sphinx, a synthetic environment for visual perception and reasoning that targets core cognitive primitives. Sphinx procedurally generates puzzles using motifs, tiles, charts, icons, and geometric primitives, each paired with verifiable ground-truth solutions, enabling both precise evaluation and large-scale dataset construction. The benchmark covers 25 task types spanning symmetry detection, geometric transformations, spatial reasoning, chart interpretation, and sequence prediction. Evaluating recent large vision–language models (LVLMs) shows that even state-of-the-art GPT-5 attains only 51.1% accuracy, well below human performance. Finally, we demonstrate that reinforcement learning with verifiable rewards (RLVR) substantially improves model accuracy on these tasks and yields gains on external visual reasoning benchmarks, highlighting its promise for advancing multimodal reasoning.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="static/index.css?v=4af6b1436d">
-</head>
-<body>
-  <section class="hero paperpage-hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="paperpage-hero-header">
-          <h1 class="title is-1 publication-title">Sphinx: A Synthetic Environment for Visual Perception and Reasoning</h1>
-            <div class="publication-authors">
-                <span class="author-block">
-                  Md Tanvirul Alam
-                    <sup class="author-affiliation-sup">1</sup>
-                </span><span class="author-sep">·</span>                <span class="author-block">
-                  Saksham Aggarwal
-                    <sup class="author-affiliation-sup">1</sup>
-                </span><span class="author-sep">·</span>                <span class="author-block">
-                  Justin Yang Chae
-                    <sup class="author-affiliation-sup">2</sup>
-                </span><span class="author-sep">·</span>                <span class="author-block">
-                  Nidhi Rastogi
-                    <sup class="author-affiliation-sup">1</sup>
-                </span>            </div>
-            <div class="paperpage-affiliations">
-                <span class="paperpage-affiliation">
-                    <sup class="paperpage-affiliation-sup">1</sup>
-                  Rochester Institute of Technology
-                </span><span class="author-sep">·</span>                <span class="paperpage-affiliation">
-                    <sup class="paperpage-affiliation-sup">2</sup>
-                  University of Washington
-                </span>            </div>
-            <p class="paperpage-eyebrow">
-                2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition- FINDINGS Track (CVPRF)
-            </p>
-
-          <div class="publication-links">
-                <span class="link-block">
-                  <a href="assets/pdfs/main.pdf?v=437446141f" class="button is-normal is-rounded is-dark">
-                    <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                    </span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://github.com/maveryn/sphinx" class="button is-normal is-rounded is-dark">
-                    <span class="icon">
-                        <i class="fab fa-github"></i>
-                    </span>
-                    <span>Code</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="demo/" class="button is-normal is-rounded is-dark">
-                    <span class="icon">
-                        <i class="fas fa-link"></i>
-                    </span>
-                    <span>Demo</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://huggingface.co/collections/maveryn/sphinx-models" class="button is-normal is-rounded is-dark">
-                    <span class="icon">
-                        <i class="fas fa-link"></i>
-                    </span>
-                    <span>Models</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2511.20814" class="button is-normal is-rounded is-dark">
-                    <span class="icon">
-                        <i class="fas fa-link"></i>
-                    </span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-                <span class="link-block">
-                  <a href="https://huggingface.co/datasets/maveryn/sphinx" class="button is-normal is-rounded is-dark">
-                    <span class="icon">
-                        <i class="fas fa-database"></i>
-                    </span>
-                    <span>Dataset</span>
-                  </a>
-                </span>
-          </div>
-
-        </div>
-
-
-          <div class="paperpage-detail-wrap">
-            <div class="paperpage-detail-grid">
-                <article class="paperpage-detail-card">
-                    <div class="paperpage-detail-image-wrap">
-                      <img src="assets/figures/task_cards/positional_count.png?v=7c4355b745" alt="Positional Count" class="paperpage-detail-image">
-                    </div>
-                    <h3 class="paperpage-detail-title">Positional Count</h3>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">Q:</span>                      <span>What is the total number of triangles strictly below the red triangle (below its bottommost point)?</span>
-                    </p>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">A:</span>                      <span>5</span>
-                    </p>
-                </article>
-                <article class="paperpage-detail-card">
-                    <div class="paperpage-detail-image-wrap">
-                      <img src="assets/figures/task_cards/chart_comparison.png?v=5d6034824b" alt="Chart Comparison" class="paperpage-detail-image">
-                    </div>
-                    <h3 class="paperpage-detail-title">Chart Comparison</h3>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">Q:</span>                      <span>The top diagram is a bar chart. The bottom row contains four pie charts. Which pie chart matches the same proportional breakdown by color as the bar chart?</span>
-                    </p>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">A:</span>                      <span>(b)</span>
-                    </p>
-                </article>
-                <article class="paperpage-detail-card">
-                    <div class="paperpage-detail-image-wrap">
-                      <img src="assets/figures/task_cards/missing_tiles.png?v=1b8b57e54e" alt="Missing Tiles" class="paperpage-detail-image">
-                    </div>
-                    <h3 class="paperpage-detail-title">Missing Tiles</h3>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">Q:</span>                      <span>Look at the top image: one region is uncolored. Which option (a)-(d) provides the exact missing colors?</span>
-                    </p>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">A:</span>                      <span>(d)</span>
-                    </p>
-                </article>
-                <article class="paperpage-detail-card">
-                    <div class="paperpage-detail-image-wrap">
-                      <img src="assets/figures/task_cards/sequence_rotation.png?v=fb0dc46ee7" alt="Sequence Rotation" class="paperpage-detail-image">
-                    </div>
-                    <h3 class="paperpage-detail-title">Sequence Rotation</h3>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">Q:</span>                      <span>In the top row, the motif rotates by a constant angle each step. Which option (a)-(d) below fills the blank?</span>
-                    </p>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">A:</span>                      <span>(b)</span>
-                    </p>
-                </article>
-                <article class="paperpage-detail-card">
-                    <div class="paperpage-detail-image-wrap">
-                      <img src="assets/figures/task_cards/tiles_recoloring.png?v=3db70dd798" alt="Tiles Recoloring" class="paperpage-detail-image">
-                    </div>
-                    <h3 class="paperpage-detail-title">Tiles Recoloring</h3>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">Q:</span>                      <span>Two tiles are shown (left/right). A cell counts as different if its color differs, including filled versus blank. How many cells differ?</span>
-                    </p>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">A:</span>                      <span>5</span>
-                    </p>
-                </article>
-                <article class="paperpage-detail-card">
-                    <div class="paperpage-detail-image-wrap">
-                      <img src="assets/figures/task_cards/transform_pair_infer.png?v=48b7b00652" alt="Transform Pair Infer" class="paperpage-detail-image">
-                    </div>
-                    <h3 class="paperpage-detail-title">Transform Pair Infer</h3>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">Q:</span>                      <span>Identify the transformation applied between the left and right images.</span>
-                    </p>
-                    <p class="paperpage-detail-line">
-<span class="paperpage-detail-label">A:</span>                      <span>(c) reflect across the anti-diagonal</span>
-                    </p>
-                </article>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      SPHINX · A Synthetic Environment for Visual Perception and Reasoning
+    </title>
+    <meta
+      name="description"
+      content="Solve visual puzzles, compare human and model accuracy on 25 tasks, and examine transfer after training with verifiable rewards. CVPR 2026 Findings."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="canonical" href="https://maveryn.github.io/sphinx/" />
+    <link rel="stylesheet" href="static/index.css" />
+    <script defer src="static/index.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <nav class="wrap" aria-label="Article sections">
+        <a href="#top" class="brand"
+          ><img src="assets/mark.svg" width="32" height="32" alt="" />SPHINX</a
+        >
+        <a href="#design" class="wideOnly">Method</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#benchmark">Results</a>
+        <a href="#responses" class="wideOnly">Responses</a>
+        <a href="#training" class="wideOnly">Training</a>
+        <a href="demo/" class="demo">Demo ↗</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <article>
+        <div class="intro">
+          <div>
+            <div class="label">CVPR 2026 &nbsp; / &nbsp; Findings</div>
+            <h1>
+              <em>SPHINX</em>A Synthetic Environment for Visual Perception and
+              Reasoning
+            </h1>
+            <div class="authors">
+              Md Tanvirul Alam<sup>1</sup> · Saksham Aggarwal<sup>1</sup
+              ><br />Justin Yang Chae<sup>2</sup> · Nidhi Rastogi<sup>1</sup>
             </div>
-          </div>
-
-          <div class="paperpage-summary-wrap">
-            <p class="paperpage-summary">We present Sphinx, a synthetic environment for visual perception and reasoning that targets core cognitive primitives. Sphinx procedurally generates puzzles using motifs, tiles, charts, icons, and geometric primitives, each paired with verifiable ground-truth solutions, enabling both precise evaluation and large-scale dataset construction.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-    <section class="section paperpage-abstract">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column is-four-fifths">
-            <h2 class="title is-3">Abstract</h2>
-            <div class="content has-text-justified">
-              <p>We present Sphinx, a synthetic environment for visual perception and reasoning that targets core cognitive primitives. Sphinx procedurally generates puzzles using motifs, tiles, charts, icons, and geometric primitives, each paired with verifiable ground-truth solutions, enabling both precise evaluation and large-scale dataset construction. The benchmark covers 25 task types spanning symmetry detection, geometric transformations, spatial reasoning, chart interpretation, and sequence prediction. Evaluating recent large vision–language models (LVLMs) shows that even state-of-the-art GPT-5 attains only 51.1% accuracy, well below human performance. Finally, we demonstrate that reinforcement learning with verifiable rewards (RLVR) substantially improves model accuracy on these tasks and yields gains on external visual reasoning benchmarks, highlighting its promise for advancing multimodal reasoning.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-      <section class="section">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3">Highlights</h2>
-        <div class="paperpage-highlight-grid">
-              <article class="paperpage-highlight-card">
-                <p>A synthetic environment with 25 procedurally generated visual perception and reasoning tasks grounded in verifiable answers.</p>
-              </article>
-              <article class="paperpage-highlight-card">
-                <p>A benchmark showing a large human-model gap, with GPT-5 reaching 51.1% accuracy against 75.8% human performance.</p>
-              </article>
-              <article class="paperpage-highlight-card">
-                <p>RLVR on SPHINX improves multimodal reasoning and transfers to external visual reasoning benchmarks.</p>
-              </article>
-        </div>
-      </div>
-      </section>
-
-      <section class="section paperpage-story">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3">Design</h2>
-            <div class="paperpage-story-stack">
-                <div class="paperpage-visual-stack">
-                    <div class="paperpage-gallery-card paperpage-gallery-card--wide">
-                      <img src="assets/figures/design_motifs.png?v=2ff2da8e8e" alt="Design">
-                    </div>
-                    <div class="paperpage-gallery-card paperpage-gallery-card--wide">
-                      <img src="assets/figures/design_tilings.png?v=9e84ce5dab" alt="Design">
-                    </div>
-                </div>
-              <div class="paperpage-story-text paperpage-story-text--stacked">
-                <p>Sphinx is a modular synthetic environment that composes motifs, tilings, charts, icons, and geometric primitives into visual reasoning puzzles with verifiable answers. The framework supports 25 task types spanning symmetry, spatial reasoning, chart interpretation, transformations, and sequence prediction, enabling both controlled evaluation and large-scale dataset generation.</p>
-              </div>
-            </div>
-        </div>
-      </section>
-      <section class="section paperpage-story">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3">Benchmark</h2>
-            <div class="paperpage-story-stack">
-                <div class="paperpage-visual-stack">
-                    <div class="paperpage-gallery-card paperpage-gallery-card--wide">
-                      <img src="assets/figures/benchmark_table.png?v=555d7e91e0" alt="Benchmark">
-                    </div>
-                </div>
-              <div class="paperpage-story-text paperpage-story-text--stacked">
-                <p>The benchmark contains 2,500 examples across 25 tasks and exposes a large gap between humans and frontier LVLMs. GPT-5 reaches 51.1% accuracy versus 75.8% for humans, with especially large weaknesses on symmetry, sequential reasoning, and transformation-heavy tasks.</p>
-              </div>
-            </div>
-        </div>
-      </section>
-      <section class="section paperpage-story">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3">Analysis</h2>
-            <div class="paperpage-story-stack">
-                <div class="paperpage-visual-stack">
-                    <div class="paperpage-gallery-card paperpage-gallery-card--wide">
-                      <img src="assets/figures/gpt5_vs_human_top5_diffs_side_by_side_2.png?v=fde7866d43" alt="Analysis">
-                    </div>
-                    <div class="paperpage-gallery-card paperpage-gallery-card--wide">
-                      <img src="assets/figures/gpt5_vs_mini_top5_diffs_side_by_side_2.png?v=82f914463d" alt="Analysis">
-                    </div>
-                </div>
-              <div class="paperpage-story-text paperpage-story-text--stacked">
-                <p>Per-task comparisons show that failure modes are highly structured rather than uniform across the benchmark. Humans retain strong advantages on several tasks grounded in explicit spatial and transformational reasoning, while model-to-model differences reveal substantial variation in what current LVLMs can solve reliably.</p>
-              </div>
-            </div>
-        </div>
-      </section>
-      <section class="section paperpage-story">
-        <div class="container is-max-desktop">
-          <h2 class="title is-3">Reinforcement Learning</h2>
-            <div class="paperpage-story-stack">
-                <div class="paperpage-visual-stack">
-                    <div class="paperpage-gallery-card paperpage-gallery-card--wide">
-                      <img src="assets/figures/rl_sphinx_table.png?v=d9375dfcfa" alt="Reinforcement Learning">
-                    </div>
-                    <div class="paperpage-gallery-card paperpage-gallery-card--wide">
-                      <img src="assets/figures/rl_external_table.png?v=269127a011" alt="Reinforcement Learning">
-                    </div>
-                </div>
-              <div class="paperpage-story-text paperpage-story-text--stacked">
-                <p>Reinforcement learning with verifiable rewards substantially improves the Qwen3 models on both SPHINX and external multimodal reasoning benchmarks. The strongest gains come from the Qwen3-VL-4B and Qwen3-VL-8B families, with consistent improvements across held-out SPHINX tasks and the math-oriented transfer benchmarks.</p>
-              </div>
-            </div>
-        </div>
-      </section>
-
-    <section class="section" id="BibTeX">
-      <div class="container is-max-desktop content">
-        <div class="paperpage-bibtex-header">
-          <h2 class="title is-3">BibTeX</h2>
-          <button class="button is-light is-small paperpage-copy-btn" onclick="copyBibTeX()">
-            <span class="icon"><i class="fas fa-copy"></i></span>
-            <span>Copy</span>
-          </button>
-        </div>
-        <pre id="bibtex-code"><code>@inproceedings{alam2026sphinx,
-  title={Sphinx: A Synthetic Environment for Visual Perception and Reasoning},
-  author={Md Tanvirul Alam and Saksham Aggarwal and Justin Yang Chae and Nidhi Rastogi},
-  booktitle={2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition- FINDINGS Track (CVPRF)},
-  year={2026},
-}
-</code></pre>
-      </div>
-    </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
+            <small
+              ><sup>1</sup> Rochester Institute of Technology
+              <span><sup>2</sup> University of Washington</span></small
+            >
             <p>
-              This page was generated with <strong>paperpage</strong> and is styled after the
-              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>.
+              Which visual puzzles are easy for people but difficult for
+              vision–language models?
+            </p>
+            <div class="actions">
+              <a class="primary" href="assets/pdfs/main.pdf">Paper ↗</a
+              ><a href="https://github.com/maveryn/sphinx">Code</a
+              ><a href="https://huggingface.co/datasets/maveryn/sphinx"
+                >Dataset</a
+              ><a
+                href="https://huggingface.co/collections/maveryn/sphinx-models"
+                >Models</a
+              >
+            </div>
+          </div>
+          <figure id="challenge" class="panel">
+            <div class="label">Figure 1 &nbsp; / &nbsp; Try a puzzle</div>
+            <h2 id="puzzleQuestion">How many grid edges are magenta?</h2>
+            <button class="picture" aria-label="Enlarge the puzzle">
+              <img
+                id="puzzle"
+                src="assets/demo/media/tiles_line_length__sample_1114-1.png"
+                width="300"
+                height="300"
+                alt="Square tiling with colored lines running along tile edges"
+              />
+            </button>
+            <form id="attempt">
+              <input
+                type="text"
+                name="answer"
+                required
+                autocomplete="off"
+                maxlength="32"
+                aria-label="Your answer"
+                placeholder="Your answer"
+              />
+              <button class="primary" id="check" disabled>Check</button
+              ><button type="button" id="shuffle" disabled>New puzzle</button>
+            </form>
+            <figcaption id="feedback" aria-live="polite">
+              Count each magenta edge once.
+              <a href="#responses" id="compare">See model answers →</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="stats">
+          <div><b>25</b>Visual tasks</div>
+          <div><b>2,500</b>Evaluation examples</div>
+          <div><b>75.8%</b>Human accuracy</div>
+          <div><b>51.1%</b>GPT-5 accuracy</div>
+        </div>
+        <noscript
+          >Enable JavaScript to try the interactive figures, or read the
+          <a href="assets/pdfs/main.pdf">full paper</a>.</noscript
+        >
+        <p id="status" role="status" hidden></p>
+        <section id="abstract" class="introText">
+          <div>
+            <h2>Abstract</h2>
+            <p>
+              A model can describe a colored path yet miscount the edges that
+              form it. To study these errors, we introduce SPHINX, a synthetic
+              environment that generates visual reasoning problems with
+              verifiable answers.
+            </p>
+            <p>
+              Across 25 tasks, human participants averaged 75.8% accuracy and
+              GPT-5 averaged 51.1%. The gap varies substantially by task. We
+              examine these differences and test whether reinforcement learning
+              on 32,000 generated examples improves performance on unfamiliar
+              tasks and external benchmarks.
             </p>
           </div>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="static/index.js?v=5d306058b4"></script>
-</body>
+          <nav class="contents" aria-label="Contents">
+            <div class="label">Contents</div>
+            <a href="#design">01 &nbsp; Environment design</a
+            ><a href="#tasks">02 &nbsp; Task explorer</a
+            ><a href="#benchmark">03 &nbsp; Human and model accuracy</a
+            ><a href="#responses">04 &nbsp; Prediction analysis</a
+            ><a href="#training">05 &nbsp; Training and transfer</a
+            ><a href="#limitations">06 &nbsp; Limitations</a
+            ><a href="#reproduce">A &nbsp;&nbsp; Reproduction and citation</a>
+          </nav>
+        </section>
+        <section id="design">
+          <div class="label">01 &nbsp; / &nbsp; Environment design</div>
+          <h2>From a pattern to a question</h2>
+          <p>
+            SPHINX combines motifs, tilings, icons, charts and geometric shapes
+            into visual puzzles. The generator computes an answer from the
+            underlying construction. For a path on a tiling, the unit of length
+            is a single edge between adjacent vertices. A straight run across
+            three tiles can therefore contribute three steps.
+          </p>
+          <div class="pair art">
+            <button class="picture" aria-label="Enlarge the motif examples">
+              <img
+                loading="lazy"
+                src="assets/figures/design_motifs.png"
+                alt="Motifs used to construct visual patterns"
+              />
+            </button>
+            <button class="picture" aria-label="Enlarge the tilings">
+              <img
+                loading="lazy"
+                src="assets/figures/design_tilings.png"
+                alt="Tiling geometries used in the generator"
+              />
+            </button>
+          </div>
+          <p class="note">
+            Examples of motifs and tilings. Select either image to enlarge it.
+            <a href="https://github.com/maveryn/sphinx/tree/main/src/sphinx"
+              >Generator source →</a
+            >
+          </p>
+        </section>
+        <section id="tasks">
+          <div class="label">02 &nbsp; / &nbsp; Task explorer</div>
+          <h2>Five families of visual reasoning</h2>
+          <p>
+            Find a task by category, then select a puzzle to try it in Figure 1.
+            The gallery draws on eight examples per task from the 200-example
+            demo. Each task contributes 100 problems to the full model
+            evaluation.
+          </p>
+          <figure class="panel">
+            <div class="controls">
+              <label>Category<select id="family"></select></label
+              ><label
+                >Example within each task<select id="variant"></select
+              ></label>
+            </div>
+            <div id="gallery"></div>
+            <figcaption>
+              <b>Figure 2.</b> The same visual elements support different
+              operations. Compare counting edges, finding intersections and
+              counting recolored cells.
+              <a href="demo/">Open the standalone quiz →</a>
+            </figcaption>
+          </figure>
+        </section>
+        <section id="benchmark">
+          <div class="label">03 &nbsp; / &nbsp; Benchmark</div>
+          <h2>Where do humans and models differ?</h2>
+          <p>
+            On
+            <a href="#responses" data-task="tiles_line_length"
+              >Tiles Line Length</a
+            >, humans scored 86.4% and GPT-5 scored 14.0%. The direction
+            reverses for
+            <a href="#responses" data-task="shape_count">Shape Counting</a>,
+            where GPT-5 scored 76.0% and humans scored 55.2%. On Chart
+            Comparison, both scored about 97%.
+          </p>
+          <figure class="panel">
+            <div class="controls">
+              <label>First model<select id="modelA"></select></label
+              ><label>Second model<select id="modelB"></select></label>
+              <label>Category<select id="group"></select></label>
+              <label
+                >Metric<select id="metric">
+                  <option value="score">Accuracy (%)</option>
+                  <option value="diff">Model − human (pp)</option>
+                </select></label
+              >
+              <label
+                >Sort by<select id="sort">
+                  <option value="paper">Paper order</option>
+                  <option value="gap">Largest human lead</option>
+                  <option value="advantage">Largest model lead</option>
+                  <option value="difficulty">Lowest model accuracy</option>
+                </select></label
+              >
+            </div>
+            <div id="overview" aria-live="polite"></div>
+            <p class="note" id="legend"></p>
+            <table id="heat">
+              <caption>
+                Task accuracy and human sample sizes
+              </caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+            <figcaption>
+              <b>Figure 3.</b> Each task receives equal weight. Human accuracy
+              is based on the number of responses shown in each row. Each model
+              has 100 evaluations per task. Sorting uses the first model. Select
+              a task to inspect its GPT-5 and GPT-5 Mini examples.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="responses">
+          <div class="label">04 &nbsp; / &nbsp; Prediction analysis</div>
+          <h2>When two models agree on the wrong answer</h2>
+          <p>
+            In the <a href="#responses" id="firstPair">opening example</a>, both
+            models report 12 steps. The magenta edges form a square in the lower
+            left with one extra horizontal edge, giving five in total. Agreement
+            alone would miss this error.
+          </p>
+          <figure class="panel">
+            <div class="controls">
+              <label>Task<select id="pairTask"></select></label
+              ><label>Example<select id="pairId"></select></label
+              ><button id="all">All examples</button>
+            </div>
+            <div
+              id="outcomes"
+              role="group"
+              aria-label="Filter by model performance"
+            ></div>
+            <div id="pairBody">
+              <div class="pair">
+                <button
+                  class="picture"
+                  aria-label="Enlarge the comparison image"
+                >
+                  <img id="example" alt="Selected problem" />
+                </button>
+                <div>
+                  <div class="label" id="pairName"></div>
+                  <p id="question"></p>
+                  <div class="label">Reference answer</div>
+                  <b id="target"></b>
+                  <p class="note" id="rate"></p>
+                  <div class="actions">
+                    <button id="previous">← Previous</button
+                    ><button id="next">Next →</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pair" id="predictions" aria-live="polite"></div>
+            </div>
+            <figcaption>
+              <b>Figure 4.</b> The filters count archived answers in the demo
+              subset for the selected task or all tasks. The responses and
+              verdicts are those recorded in the release. Use Figure 3 for full
+              benchmark accuracy.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="training">
+          <div class="label">05 &nbsp; / &nbsp; Training and transfer</div>
+          <h2>What transfers to new tasks?</h2>
+          <p>
+            We trained four models with reinforcement learning using verifiable
+            rewards. Training used 1,600 examples from each of 20 task types. We
+            withheld the other five types entirely. We evaluated the models on
+            fresh examples of familiar types, the five held-out types and eight
+            external benchmarks.
+          </p>
+          <p>
+            For Qwen3-VL-4B, accuracy increased by 13.4 percentage points on
+            familiar tasks and 8.8 points on held-out tasks. The mean gain on
+            external benchmarks was 2.8 points. The improvement varied across
+            tasks. Qwen3-VL-8B gained 10 points on Positional Count and lost
+            three on Tiles Recoloring.
+          </p>
+          <figure class="panel">
+            <div class="controls">
+              <label>Model<select id="trainModel"></select></label>
+              <label
+                >Evaluation<select id="split">
+                  <option value="overview">Compare settings</option>
+                  <option value="held">Held-out tasks</option>
+                  <option value="external">External benchmarks</option>
+                </select></label
+              >
+            </div>
+            <div id="gains"></div>
+            <figcaption>
+              <b>Figure 5.</b> Accuracy before and after training. Bars show
+              changes in percentage points, centered at zero. Changes are
+              calculated from the displayed scores and can differ by a tenth of
+              a point from deltas in the paper due to rounding.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="limitations">
+          <div class="label">06 &nbsp; / &nbsp; Limitations</div>
+          <h2>Interpreting the comparisons</h2>
+          <div class="pair">
+            <div>
+              <h3>Human performance</h3>
+              <p>
+                The human study contains 695 responses, with 19 to 40 per task.
+                These samples differ in size from the model evaluations. A small
+                percentage gap on an individual task may reflect sampling
+                variation.
+              </p>
+            </div>
+            <div>
+              <h3>What an answer establishes</h3>
+              <p>
+                The recorded verdict evaluates the answer. A correct answer can
+                accompany a flawed explanation. Incorrect answers alone cannot
+                tell us whether a model misread the image, chose the wrong
+                operation or made a calculation error.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="reproduce">
+          <div class="label">Appendix A &nbsp; / &nbsp; Reproducibility</div>
+          <h2>Data, results and citation</h2>
+          <div class="actions">
+            <a class="primary" href="https://github.com/maveryn/sphinx"
+              >Quickstart ↗</a
+            ><a href="https://arxiv.org/abs/2511.20814">arXiv</a
+            ><a
+              href="https://openaccess.thecvf.com/content/CVPR2026F/html/Alam_SPHINX_A_Synthetic_Environment_for_Visual_Perception_and_Reasoning_CVPRF_2026_paper.html"
+              >CVPR Findings</a
+            ><a href="assets/pdfs/main.pdf">PDF</a
+            ><a href="https://huggingface.co/datasets/maveryn/sphinx">Dataset</a
+            ><a href="https://huggingface.co/collections/maveryn/sphinx-models"
+              >Checkpoints</a
+            >
+          </div>
+          <p>
+            Figure 3 uses the
+            <a
+              href="https://github.com/maveryn/sphinx/tree/main/benchmark/table1"
+              >per-task tables</a
+            >. Figure 4 uses the
+            <a href="https://github.com/maveryn/sphinx/tree/main/demo"
+              >published demo subset</a
+            >. Figure 5 combines Table 2 of the paper with the
+            <a
+              href="https://github.com/maveryn/sphinx/blob/main/benchmark/table3/table3_scores.tsv"
+              >external scores</a
+            >.
+          </p>
+          <details id="BibTeX">
+            <summary>Cite SPHINX</summary>
+            <button id="copy">Copy BibTeX</button>
+            <pre id="bib">
+@inproceedings{alam2026sphinx,
+  title={SPHINX: A Synthetic Environment for Visual Perception and Reasoning},
+  author={Alam, Md Tanvirul and Aggarwal, Saksham and Chae, Justin Yang and Rastogi, Nidhi},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings},
+  pages={9489--9499},
+  year={2026}
+}</pre
+            >
+          </details>
+        </section>
+      </article>
+    </main>
+    <footer class="wrap">
+      <a href="#top">↑ SPHINX</a><a href="demo/">Interactive demo</a
+      ><a href="https://github.com/maveryn/sphinx">GitHub ↗</a>
+    </footer>
+    <dialog id="zoom" aria-label="Enlarged image">
+      <form method="dialog"><button>Close ×</button></form>
+      <img alt="" />
+    </dialog>
+  </body>
 </html>

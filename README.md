@@ -1,12 +1,10 @@
-# SPHINX
+<h1 align="center"><img src="docs/assets/mark.svg" width="36" alt=""> SPHINX</h1>
 
-> **Accepted at the 2026 IEEE/CVF Conference on Computer Vision and Pattern Recognition - FINDINGS Track (CVPRF).**
-
-SPHINX is a synthetic environment for visual perception and reasoning. It
-combines procedurally generated motifs, tilings, charts, icons, and geometric
-primitives into 25 benchmark tasks with verifiable answers, enabling both
-precise evaluation and large-scale training data generation for multimodal
-models.
+<p align="center">
+  <strong>A Synthetic Environment for Visual Perception and Reasoning</strong><br>
+  Md Tanvirul Alam · Saksham Aggarwal · Justin Yang Chae · Nidhi Rastogi<br>
+  CVPR 2026 Findings
+</p>
 
 <p align="center">
   <a href="https://maveryn.github.io/sphinx/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-14324a?style=for-the-badge"></a>
@@ -16,127 +14,67 @@ models.
   <a href="https://maveryn.github.io/sphinx/demo/"><img alt="Demo" src="https://img.shields.io/badge/Interactive-Demo-2563eb?style=for-the-badge"></a>
 </p>
 
-<p align="center">
-  <img src="docs/assets/figures/design_motifs.png" alt="SPHINX motifs" width="47%">
-  <img src="docs/assets/figures/design_tilings.png" alt="SPHINX tilings" width="47%">
-</p>
+SPHINX generates visual puzzles with verifiable answers. Use it to test a
+vision–language model, create training data, or reproduce our comparisons
+across **25 tasks**. The release includes **32,000 training examples** and
+**2,500 evaluation examples**.
 
-## Highlights
+[Try a puzzle](https://maveryn.github.io/sphinx/#challenge) ·
+[Compare human and model accuracy](https://maveryn.github.io/sphinx/#benchmark) ·
+[Inspect model answers](https://maveryn.github.io/sphinx/#responses)
 
-- 25 procedurally generated visual reasoning tasks with verifiable answers
-- 32,000 training examples and 2,500 evaluation examples
-- A large human-model gap on controlled multimodal reasoning tasks
-- Released generator code, dataset, project page, interactive demo, and model checkpoints
+## Generate a puzzle
 
-## Resources
-
-| Resource | Link |
-| --- | --- |
-| Project page | https://maveryn.github.io/sphinx/ |
-| Interactive demo | https://maveryn.github.io/sphinx/demo/ |
-| Paper | https://arxiv.org/abs/2511.20814 |
-| Dataset | https://huggingface.co/datasets/maveryn/sphinx |
-| Models collection | https://huggingface.co/collections/maveryn/sphinx-models |
-| Qwen3 4B model | https://huggingface.co/maveryn/sphinx-qwen3-4b |
-| Qwen3 8B model | https://huggingface.co/maveryn/sphinx-qwen3-8b |
-
-## Repository Layout
-
-| Path | Description |
-| --- | --- |
-| `src/sphinx/` | Generator library under the `sphinx` namespace |
-| `benchmark/table1/` | Summary TSVs for the main benchmark table |
-| `benchmark/table3/` | Summary TSV for the RLVR benchmark table |
-| `demo/` | Published 200-example static subset and demo build utilities |
-| `tests/` | Registry and generation smoke tests |
-| `docs/` | Generated project page and interactive demo for GitHub Pages |
-
-
-## Installation
-
-Use a clean Python environment because this package uses the `sphinx` import
-namespace.
+Install in a clean Python 3.10+ environment. The package shares the
+`sphinx` import name with the documentation tool.
 
 ```bash
 git clone https://github.com/maveryn/sphinx.git
 cd sphinx
-pip install -e .
+python -m pip install -e .
+python -m sphinx.generate --out generated --tasks tiles_line_length --samples-per-task 1 --seed 42
 ```
 
-## Quickstart
+Open `generated/tiles_line_length/sample_0000.png` and read its question
+and answer in `metadata.jsonl` in the same folder. Run
+`python -m sphinx.generate --list-tasks` to choose another task.
 
-List the 25 supported task names:
-
-```bash
-python -m sphinx.generate --list-tasks
-```
-
-Generate task-specific examples:
+<details>
+<summary>More generation options and tests</summary>
 
 ```bash
-python -m sphinx.generate \
-  --out generated/tasks \
-  --samples-per-task 10 \
-  --tasks charts_pie shape_count transform_pair_infer
-```
+# Create examples for selected tasks
+python -m sphinx.generate --out generated/tasks --samples-per-task 10 --tasks charts_pie shape_count transform_pair_infer
 
-Generate a random sample:
-
-```bash
+# Sample from the registry
 python -m sphinx.engine --n 100 --out generated/random --workers 4
-```
 
-Generate smoke-test samples for all 25 tasks:
-
-```bash
+# Check all 25 generators
 python -m sphinx.smoke --out smoke_outputs --samples-per-task 25 --seed 42
+
+# Run the repository tests
+python -m pip install pytest
+python -m pytest
 ```
 
-This writes:
+Use `--full-retries` with `sphinx.generate` for the original retry policy.
+The default policy limits retries for expensive tasks.
 
-- `smoke_outputs/<task>/sample_XXXX.png`
-- `smoke_outputs/<task>/metadata.jsonl`
-- `smoke_outputs/<task>/contact_sheet.png`
-- `smoke_outputs/summary.json`
+</details>
 
-Generate a subset of tasks:
+## Use the release
 
-```bash
-python -m sphinx.smoke \
-  --out smoke_outputs_subset \
-  --samples-per-task 25 \
-  --tasks charts_pie shape_count transform_pair_infer
-```
+| Goal | Resources |
+| --- | --- |
+| Inspect the generators | [Source](src/sphinx/) · [Task gallery](https://maveryn.github.io/sphinx/#tasks) |
+| Run the demo locally | [200-example subset](demo/) · [Static demo](docs/demo/) |
+| Reproduce benchmark comparisons | [Human and model scores](benchmark/table1/) · [Transfer scores](benchmark/table3/) |
+| Evaluate a trained model | [Qwen3-VL 4B](https://huggingface.co/maveryn/sphinx-qwen3-4b) · [Qwen3-VL 8B](https://huggingface.co/maveryn/sphinx-qwen3-8b) · [Training results](https://maveryn.github.io/sphinx/#training) |
 
-By default, `sphinx.generate` uses a faster retry policy for expensive tasks.
-If you want the original full retry behavior, add `--full-retries`.
-
-Installed console scripts are also available after `pip install -e .`:
-
-```bash
-sphinx-generate --list-tasks
-sphinx-smoke --out smoke_outputs
-```
-
-## Tests
-
-Run the lightweight test suite:
-
-```bash
-pytest
-```
-
-The tests cover:
-
-- exact registration of the 25 SPHINX tasks
-- consistency between the icon manifest and the shipped SVG subset
-- one-example generation smoke checks for representative tasks
-
-For a full 25-task generation check, run:
-
-```bash
-python -m sphinx.smoke --out smoke_outputs --samples-per-task 25
-```
+To preview the interactive article and demo locally, run
+`python -m http.server 8000 --bind 127.0.0.1 --directory docs` and open
+[localhost:8000](http://localhost:8000/). After updating the benchmark
+tables, regenerate the article data with `python demo/build_article.py`.
 
 ## Citation
 
@@ -146,7 +84,7 @@ If you use SPHINX, please cite:
 @inproceedings{alam2026sphinx,
   title={SPHINX: A Synthetic Environment for Visual Perception and Reasoning},
   author={Alam, Md Tanvirul and Aggarwal, Saksham and Chae, Justin Yang and Rastogi, Nidhi},
-  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings},
   pages={9489--9499},
   year={2026}
 }
